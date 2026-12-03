@@ -1,13 +1,11 @@
-import { fileURLToPath } from 'node:url'
+import path from 'node:path'
 import { munieru } from '@munierujp/eslint-config'
 import { defineConfig, includeIgnoreFile } from 'eslint/config'
 import html from 'eslint-plugin-html'
 import globals from 'globals'
 
-const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url))
-
 export default defineConfig([
-  includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
+  includeIgnoreFile(path.join(import.meta.dirname, '.gitignore'), { gitignoreResolution: true }),
   ...munieru({ filesJs: ['**/*.html'] }),
   {
     files: ['**/*.html'],
