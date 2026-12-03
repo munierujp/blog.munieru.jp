@@ -1,33 +1,33 @@
 <script>
 // @ts-check
 
-(function () {
+{
   /** @typedef {() => void} Action */
 
   /**
-   * @returns {HTMLElement[]}
+   * @returns {HTMLElement[]} The external links.
    */
   const getExternalLinkElements = () => {
-    return Array.from(document.querySelectorAll(`a[href^="http"]:not([href^="${location.origin}"])`))
+    return Array.from(document.querySelectorAll(`a[href^="http"]:not([href^="${CSS.escape(location.origin)}"])`))
   }
 
   /**
-   * @returns {HTMLElement[]}
+   * @returns {HTMLElement[]} The code blocks in the entry.
    */
   const getCodeBlockElements = () => {
     return Array.from(document.querySelectorAll('.entry-content pre.code'))
   }
 
   /**
-   * @param {string} text
-   * @returns {boolean}
+   * @param {string} text - The text to check.
+   * @returns {boolean} Whether the text matches a hex color code.
    */
   const isColorCode = (text) => {
     return /^#[0-9a-f]{3}|[0-9a-f]{6}$/i.test(text)
   }
 
   /**
-   * @returns {HTMLElement[]}
+   * @returns {HTMLElement[]} The code elements containing color values.
    */
   const getColorCodeElements = () => {
     return Array.from(document.getElementsByTagName('code'))
@@ -53,7 +53,7 @@
     },
     addScrollHintToTables () {
       // @ts-expect-error
-      // eslint-disable-next-line no-new
+      // eslint-disable-next-line no-new, sonarjs/constructor-for-side-effects -- ScrollHint initializes the hints in its constructor.
       new ScrollHint('.entry-content table', {
         remainingTime: 3 * 1000
       })
@@ -66,10 +66,8 @@
     }
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    Object.keys(actions)
-      .map(key => actions[key])
-      .forEach(action => action())
-  }, false)
-})()
+  addEventListener('DOMContentLoaded', () => {
+    Object.values(actions).forEach(action => action())
+  }, { capture: false })
+}
 </script>
