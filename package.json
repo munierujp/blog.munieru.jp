@@ -10,7 +10,7 @@
     "lint:js": "eslint ."
   },
   "engines": {
-    "node": "22.24.0"
+    "node": "26.15.1"
   },
   "devDependencies": {
     "@munierujp/eslint-config": "33.1.0",
