@@ -33,7 +33,7 @@
     "lockfile-lint": "5.1.1",
     "markuplint": "4.18.5",
     "npm-run-all2": "9.1.0",
-    "secretlint": "15.2.0",
+    "secretlint": "15.3.0",
     "stylelint": "18.3.0",
     "stylelint-config-standard": "41.1.0"
   }
