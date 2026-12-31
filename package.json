@@ -30,7 +30,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-html": "8.2.1",
     "globals": "17.15.0",
-    "lockfile-lint": "5.1.1",
+    "lockfile-lint": "5.1.2",
     "markuplint": "4.18.5",
     "npm-run-all2": "9.1.0",
     "secretlint": "15.4.0",
